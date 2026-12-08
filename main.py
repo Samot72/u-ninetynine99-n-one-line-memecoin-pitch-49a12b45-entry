@@ -13,11 +13,18 @@ PITCH = (
 
 
 def main() -> None:
+    # Competition gate: entry.txt must be 1-160 UTF-8 characters, not only
+    # whitespace. Fail loudly here so a bad pitch never ships silently.
+    if not (1 <= len(PITCH) <= 160) or not PITCH.strip():
+        raise ValueError(
+            f"pitch must be 1-160 non-blank characters, got {len(PITCH)}"
+        )
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(PITCH)
+    print(f"wrote {len(PITCH)} characters to {path}")
 
 
 if __name__ == "__main__":
